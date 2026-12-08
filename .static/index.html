@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="brand-icon">S</span><div><strong>Study Planner</strong><small>Make every deadline manageable</small></div></div><span class="label">Student workspace</span></header>
+  <main class="content">
+    <section class="hero"><div><p class="eyebrow">STAY ON TRACK</p><h1>Your studies, organized.</h1><p>Keep subjects, assignments, and exams together in one simple place.</p></div><div class="hero-mark">✓</div></section>
+    <section class="metrics" aria-label="Task summary"><article><small>Subjects</small><strong id="count-subjects">0</strong></article><article><small>Pending tasks</small><strong id="count-pending">0</strong></article><article><small>Completed</small><strong id="count-completed">0</strong></article></section>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <div class="columns">
+      <section class="panel"><div class="panel-header"><h2>Add a subject</h2><span class="step">01</span></div><form id="subject-form"><label for="subject-name">Subject name</label><input required maxlength="60" id="subject-name" name="name" placeholder="e.g. Software Engineering"><button type="submit">+ Add subject</button></form><div class="divider"></div><h3>My subjects</h3><ul class="subject-list" id="subjects"><li class="empty">No subjects added yet.</li></ul></section>
+      <section class="panel"><div class="panel-header"><h2>Plan a task</h2><span class="step">02</span></div><form id="task-form"><label for="task-title">Title</label><input id="task-title" name="title" maxlength="100" required placeholder="e.g. Submit UML assignment"><div class="row-fields"><div><label for="task-subject">Subject</label><select id="task-subject" name="subject_id" required><option value="">Select a subject</option></select></div><div><label for="task-kind">Type</label><select id="task-kind" name="kind"><option value="assignment">Assignment</option><option value="exam">Exam</option></select></div></div><label for="task-date">Due date</label><input id="task-date" name="due_date" type="date" required><button type="submit">+ Add task</button></form></section>
+    </div>
+    <section class="panel tasks-panel"><div class="panel-header"><div><h2>My tasks and deadlines</h2><p class="subhead">Tasks are stored locally by the Python application.</p></div><div class="filters" role="group" aria-label="Task filters"><button type="button" class="filter active" data-filter="all">All</button><button type="button" class="filter" data-filter="pending">Pending</button><button type="button" class="filter" data-filter="completed">Completed</button><button type="button" class="filter" data-filter="upcoming">Upcoming</button></div></div><div id="task-list" class="task-list"><p class="empty">Add your first task to get started.</p></div></section>
+    <footer>Study Planner Web Application · Academic demonstration · Built with Python standard library</footer>
+  </main>
+</body>
+</html>
